@@ -5,9 +5,9 @@ Play Lorenz Attractor
 Live demo: https://r.tiye.me/Quatrefoil-GL/play-lorenz-attractor/
 Video: https://www.bilibili.com/video/BV1Uw411d79p
 
-### Calcit 0.53.0 使用说明
+### Calcit 0.58.2 使用说明
 
-使用正式 Calcit 与 `@calcit/procs` 0.53.0、Quatrefoil 0.3.13、Quaternion 0.2.32、Touch Control 0.0.51 和 Pointed Prompt 0.0.38。升级后请重新安装依赖并构建。
+使用正式 Calcit 与 `@calcit/procs` 0.58.2、Quatrefoil 0.3.13、Quaternion 0.2.32、Touch Control 0.0.51 和 Pointed Prompt 0.0.38。升级后请重新安装依赖并构建。
 
 ### Calcit 0.45.1 使用说明
 
