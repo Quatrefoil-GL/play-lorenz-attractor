@@ -188,7 +188,7 @@
           :examples $ []
           :schema $ quote $ Fn (List Tag) Raw (-> Unit) (:generics Raw) (:features :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (load-console-formatter!) (inject-tree-methods)
+          :code $ quote $ defn main! () (calcit.js/load-console-formatter!) (inject-tree-methods)
             set-perspective-camera! $ {} (:fov 45) (:near 0.1) (:far 1000)
               :position $ [] 0 0 100
               :aspect $ / (quatrefoil.core/js-number js/window.innerWidth) (quatrefoil.core/js-number js/window.innerHeight)
@@ -197,7 +197,7 @@
               init-renderer! canvas-el $ {} $ :background 0x110022
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)
-            set! js/window.onkeydown handle-key-event
+            calcit.js/set! js/window.onkeydown handle-key-event
             when
               mobile? $ quatrefoil.util.core/require-decoded $ try-decode-map-as js/window.navigator.userAgent 'String
               render-control!
@@ -210,7 +210,7 @@
         'mobile? $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn mobile? (user-agent)
             let
-                detector $ js-cast (new mobile-detect user-agent) 'app.main/MobileDetectorHost
+                detector $ js-cast (calcit.js/new mobile-detect user-agent) 'app.main/MobileDetectorHost
               js-present? $ .!mobile detector
           :examples $ []
           :schema $ quote $ Fn String (-> Bool) (:features :js-ffi)
@@ -225,7 +225,7 @@
                 remove-watch! *store :changes
                 add-watch! *store :changes $ fn (store prev) (render-app!)
                 render-app!
-                set! js/window.onkeydown handle-key-event
+                calcit.js/set! js/window.onkeydown handle-key-event
                 println "|Code updated."
             , &unit
           :examples $ []
