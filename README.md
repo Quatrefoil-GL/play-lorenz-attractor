@@ -7,7 +7,9 @@ Video: https://www.bilibili.com/video/BV1Uw411d79p
 
 ### Calcit 0.61.0 使用说明
 
-使用配对的正式 Calcit CLI 和 `@calcit/procs` 0.61.0（setup-calcit v1.5.2、caps 0.1.2）。已通过 strict 校验与前端构建，本次未重新进行浏览器验收。
+使用配对的正式 Calcit CLI 和 `@calcit/procs` 0.61.0（setup-calcit v1.5.2、caps 0.1.2）。Quatrefoil 升至 0.3.15，并配对 Touch Control 0.0.52、Quaternion 0.2.36 和 Pointed Prompt 0.0.39；更新后请重新安装依赖。原数学测试和前端构建通过。
+
+Calcit 0.62.0-alpha.4 的全定义和 strict 检查虽然通过，JS 生成仍被开放类型阻塞，本项目尚未完成 0.62 升级。本地浏览器中原依赖与新依赖都只显示很小的中心图形，尚未确认完整轨迹、交互或 VR 表现。
 
 ### Calcit 0.58.2 使用说明
 
