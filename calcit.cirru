@@ -175,7 +175,7 @@
           :schema $ quote $ Fn (List Tag) Raw (-> Unit) (:generics Raw) (:features :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
-            (js-cast inject-tree-methods (Fn (-> Unit)))
+            (js-cast inject_tree_methods (Fn (-> Unit)))
             set-perspective-camera! $ {} (:fov 45) (:near 0.1) (:far 1000)
               :position $ [] 0 0 100
               :aspect $ / (quatrefoil.core/js-number js/window.innerWidth) (quatrefoil.core/js-number js/window.innerHeight)
@@ -229,7 +229,6 @@
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
           :require
-            |@quatrefoil/utils :refer $ inject-tree-methods
             quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-renderer! init-controls! handle-key-event handle-control-events
             app.comp.container :refer $ comp-container
             |three :as THREE
@@ -238,6 +237,7 @@
             |bottom-tip :default hud!
             |./calcit.build-errors :default build-errors
             quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
+            |@quatrefoil/utils :refer $ inject_tree_methods
     'app.math $ %{} 'FileEntry
       :defs $ {}
         'gen-lorenz-seq $ %{} 'CodeEntry (:doc |)
