@@ -242,31 +242,44 @@
       :defs $ {}
         'gen-lorenz-seq $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn gen-lorenz-seq (steps dt a b c scale)
-            loop
-                acc $ []
-                x 2
-                y 3
-                z 4
-                n steps
-              hint-fn $ Fn
-                List $ Tuple Number Number Number
-                , Number Number Number Number $ ->
-                  List $ Tuple Number Number Number
-              ; println |trace x y z n
-              if (&<= n 0) acc $ let
-                  dx $ &* dt $ &* a (&- y x)
-                  dy $ &* dt $ &-
-                    &* x $ &- b z
-                    , y
-                  dz $ &* dt $ &- (&* x y) (&* c z)
-                recur
-                  conj acc $ assert-type
-                    [] (&* x scale) (&* y scale) (&* z scale)
-                    Tuple Number Number Number
-                  &+ x dx
-                  &+ y dy
-                  &+ z dz
-                  dec n
+            let
+                batches $ loop
+                    acc-batches $ assert-type ([])
+                      List $ List $ Tuple Number Number Number
+                    batch $ assert-type ([])
+                      List $ Tuple Number Number Number
+                    x 2
+                    y 3
+                    z 4
+                    n steps
+                  hint-fn $ Fn
+                    List $ List $ Tuple Number Number Number
+                    List $ Tuple Number Number Number
+                    , Number Number Number Number $ ->
+                      List $ List $ Tuple Number Number Number
+                  if (&<= n 0)
+                    if (empty? batch) acc-batches $ conj acc-batches batch
+                    let
+                        pt $ assert-type
+                          [] (&* x scale) (&* y scale) (&* z scale)
+                          Tuple Number Number Number
+                        next-batch $ conj batch pt
+                        dx $ &* dt $ &* a (&- y x)
+                        dy $ &* dt $ &-
+                          &* x $ &- b z
+                          , y
+                        dz $ &* dt $ &- (&* x y) (&* c z)
+                      if
+                        &>= (.len next-batch) 1024
+                        recur (conj acc-batches next-batch)
+                          assert-type ([])
+                            List $ Tuple Number Number Number
+                          &+ x dx
+                          &+ y dy
+                          &+ z dz
+                          dec n
+                        recur acc-batches next-batch (&+ x dx) (&+ y dy) (&+ z dz) (dec n)
+              &list:concat & batches
           :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number
             -> $ List $ Tuple Number Number Number
