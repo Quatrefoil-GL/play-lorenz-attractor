@@ -52,69 +52,55 @@
                       :position $ [] 10 20 160
                       :bound $ [] 10 800000
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) app.updater/LorenzState $ -> Unit
-                        -> Unit
-                      d! cursor $ &struct:assoc state :size v
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      d! cursor $ {} (:a a) (:b b) (:c c) (:size v) (:unit unit) (:scale scale)
                   comp-value
                     {} (:radius 1) (:speed 0.0001) (:color 0xffaa99) (:show-text? true) (:opacity 0.8) (:label |unit) (:fract-length 5) (:value unit)
                       :position $ [] 10 15 160
                       :bound $ [] 0.00001 1
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) app.updater/LorenzState $ -> Unit
-                        -> Unit
-                      d! cursor $ &struct:assoc state :unit v
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      d! cursor $ {} (:a a) (:b b) (:c c) (:size size) (:unit v) (:scale scale)
                   comp-value
                     {} (:radius 1) (:speed 0.1) (:color 0xec8afa) (:show-text? true) (:opacity 0.8) (:label |scale) (:fract-length 5) (:value scale)
                       :position $ [] 10 10 160
                       :bound $ [] 0.1 10
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) app.updater/LorenzState $ -> Unit
-                        -> Unit
-                      d! cursor $ &struct:assoc state :scale v
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      d! cursor $ {} (:a a) (:b b) (:c c) (:size size) (:unit unit) (:scale v)
                   comp-value
                     {} (:radius 1) (:speed 0.5) (:color 0xaaaaff) (:show-text? true) (:opacity 0.8) (:label |a) (:fract-length 5) (:value a)
                       :position $ [] 20 5 160
                       :bound $ [] -100 100
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) app.updater/LorenzState $ -> Unit
-                        -> Unit
-                      d! cursor $ &struct:assoc state :a v
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      d! cursor $ {} (:a v) (:b b) (:c c) (:size size) (:unit unit) (:scale scale)
                   comp-value
                     {} (:radius 1) (:speed 0.5) (:color 0xaaaaff) (:show-text? true) (:opacity 0.8) (:label |b) (:fract-length 5) (:value b)
                       :position $ [] 20 0 160
                       :bound $ [] -100 100
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) app.updater/LorenzState $ -> Unit
-                        -> Unit
-                      d! cursor $ &struct:assoc state :b v
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      d! cursor $ {} (:a a) (:b v) (:c c) (:size size) (:unit unit) (:scale scale)
                   comp-value
                     {} (:radius 1) (:speed 0.5) (:color 0xaaaaff) (:show-text? true) (:opacity 0.8) (:label |c) (:fract-length 5) (:value c)
                       :position $ [] 20 -5 160
                       :bound $ [] -100 100
                     fn (v d!)
-                      hint-fn $ Fn Number
-                        Fn (List Tag) app.updater/LorenzState $ -> Unit
-                        -> Unit
-                      d! cursor $ &struct:assoc state :c v
+                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      d! cursor $ {} (:a a) (:b b) (:c v) (:size size) (:unit unit) (:scale scale)
                   sphere $ {} (:radius 1) (:emissive 0xffffff) (:color 0xff0000) (:emissiveIntensity 1)
                     :position $ [] 50 4 160
                     :material $ {} (:kind :mesh-basic) (:color 0xff0000) (:opacity 1) (:transparent true)
                     :event $ {} $ :click
-                      fn (_event d!)
-                        hint-fn $ Fn JsObject
-                          Fn (List Tag) app.updater/LorenzState $ -> Unit
-                          -> Unit
-                        d! cursor app.updater/reset-state
+                      quatrefoil.schema/EventHandler :click $ fn (_event d!)
+                        hint-fn $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                        d! cursor app.math/initial-config
                 ambient-light $ {} $ :color 0x444422
                 point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
                   :position $ [] 0 60 0
           :examples $ []
-          :schema $ quote $ Fn app.updater/LorenzState (-> quatrefoil.schema/Component)
+          :schema $ quote $ Fn app.updater/LorenzState (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.como.lorenz-attractor
           :require
@@ -140,7 +126,7 @@
                   ; point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
                     :position $ [] 0 60 0
           :examples $ []
-          :schema $ quote $ Fn app.updater/LorenzState (-> quatrefoil.schema/Component)
+          :schema $ quote $ Fn app.updater/LorenzState (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.comp.container
           :require
@@ -172,7 +158,7 @@
               (Tag action)
                 when (= action :states)
                   let
-                      args $ decode-map-as op-data $ Tuple (List Tag) Dynamic
+                      args $ decode-map-as op-data $ Tuple (List Tag) app.updater/LorenzPayload
                     let[] (cursor raw) args $ dispatch-state! cursor raw
             , &unit
           :examples $ []
@@ -188,13 +174,15 @@
           :examples $ []
           :schema $ quote $ Fn (List Tag) Raw (-> Unit) (:generics Raw) (:features :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (calcit.js/load-console-formatter!) (inject-tree-methods)
+          :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
+            (js-cast inject_tree_methods (Fn (-> Unit)))
             set-perspective-camera! $ {} (:fov 45) (:near 0.1) (:far 1000)
               :position $ [] 0 0 100
               :aspect $ / (quatrefoil.core/js-number js/window.innerWidth) (quatrefoil.core/js-number js/window.innerHeight)
             let
                 canvas-el $ js/document.querySelector |canvas
-              init-renderer! canvas-el $ {} $ :background 0x110022
+              init-renderer! (js-ffi.contract/expect-object |canvas canvas-el)
+                {} $ :background 0x110022
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
@@ -216,17 +204,20 @@
           :schema $ quote $ Fn String (-> Bool) (:features :js-ffi)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (js-present? build-errors) (hud! |error build-errors)
-              do (hud! |ok~ nil) (clear-cache!)
-                when
-                  mobile? $ quatrefoil.util.core/require-decoded $ try-decode-map-as js/window.navigator.userAgent 'String
-                  clear-control-loop!
-                  handle-control-events
-                remove-watch! *store :changes
-                add-watch! *store :changes $ fn (store prev) (render-app!)
-                render-app!
-                calcit.js/set! js/window.onkeydown handle-key-event
-                println "|Code updated."
+            let
+                show! $ js-cast hud! $ Fn String (JsNullish String) (-> Unit)
+              if (js-present? build-errors)
+                show! |error $ str build-errors
+                do (show! |ok~ nil) (clear-cache!)
+                  when
+                    mobile? $ quatrefoil.util.core/require-decoded $ try-decode-map-as js/window.navigator.userAgent 'String
+                    clear-control-loop!
+                    handle-control-events
+                  remove-watch! *store :changes
+                  add-watch! *store :changes $ fn (store prev) (render-app!)
+                  render-app!
+                  calcit.js/set! js/window.onkeydown handle-key-event
+                  println "|Code updated."
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -238,7 +229,6 @@
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
           :require
-            |@quatrefoil/utils :refer $ inject-tree-methods
             quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-renderer! init-controls! handle-key-event handle-control-events
             app.comp.container :refer $ comp-container
             |three :as THREE
@@ -247,35 +237,49 @@
             |bottom-tip :default hud!
             |./calcit.build-errors :default build-errors
             quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
+            |@quatrefoil/utils :refer $ inject_tree_methods
     'app.math $ %{} 'FileEntry
       :defs $ {}
         'gen-lorenz-seq $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn gen-lorenz-seq (steps dt a b c scale)
-            loop
-                acc $ []
-                x 2
-                y 3
-                z 4
-                n steps
-              hint-fn $ Fn
-                List $ Tuple Number Number Number
-                , Number Number Number Number $ ->
-                  List $ Tuple Number Number Number
-              ; println |trace x y z n
-              if (&<= n 0) acc $ let
-                  dx $ &* dt $ &* a (&- y x)
-                  dy $ &* dt $ &-
-                    &* x $ &- b z
-                    , y
-                  dz $ &* dt $ &- (&* x y) (&* c z)
-                recur
-                  conj acc $ assert-type
-                    [] (&* x scale) (&* y scale) (&* z scale)
-                    Tuple Number Number Number
-                  &+ x dx
-                  &+ y dy
-                  &+ z dz
-                  dec n
+            let
+                batches $ loop
+                    acc-batches $ assert-type ([])
+                      List $ List $ Tuple Number Number Number
+                    batch $ assert-type ([])
+                      List $ Tuple Number Number Number
+                    x 2
+                    y 3
+                    z 4
+                    n steps
+                  hint-fn $ Fn
+                    List $ List $ Tuple Number Number Number
+                    List $ Tuple Number Number Number
+                    , Number Number Number Number $ ->
+                      List $ List $ Tuple Number Number Number
+                  if (&<= n 0)
+                    if (empty? batch) acc-batches $ conj acc-batches batch
+                    let
+                        pt $ assert-type
+                          [] (&* x scale) (&* y scale) (&* z scale)
+                          Tuple Number Number Number
+                        next-batch $ conj batch pt
+                        dx $ &* dt $ &* a (&- y x)
+                        dy $ &* dt $ &-
+                          &* x $ &- b z
+                          , y
+                        dz $ &* dt $ &- (&* x y) (&* c z)
+                      if
+                        &>= (.len next-batch) 1024
+                        recur (conj acc-batches next-batch)
+                          assert-type ([])
+                            List $ Tuple Number Number Number
+                          &+ x dx
+                          &+ y dy
+                          &+ z dz
+                          dec n
+                        recur acc-batches next-batch (&+ x dx) (&+ y dy) (&+ z dz) (dec n)
+              &list:concat & batches
           :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number
             -> $ List $ Tuple Number Number Number
