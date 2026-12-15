@@ -162,7 +162,7 @@
                     let[] (cursor raw) args $ dispatch-state! cursor raw
             , &unit
           :examples $ []
-          :schema $ quote $ Fn Op Payload (-> Unit) (:generics Op Payload) (:features :state)
+          :schema $ quote $ Fn Op Payload (-> Unit) (:generics Op Payload) (:features :io :js-ffi :state)
         'dispatch-state! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch-state! (cursor raw)
             reset! *store $ if (= cursor app.updater/lorenz-cursor)
@@ -170,9 +170,10 @@
                 if (bool? raw) (not raw) (nil? raw)
                 , app.updater/default-state $ app.updater/read-state $ decode-map-as raw app.updater/LorenzPayload
               , @*store
+            render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn (List Tag) Raw (-> Unit) (:generics Raw) (:features :state) (:open :decode)
+          :schema $ quote $ Fn (List Tag) Raw (-> Unit) (:generics Raw) (:features :io :js-ffi :state) (:open :decode)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             (js-cast inject_tree_methods (Fn (-> Unit)))
@@ -184,7 +185,6 @@
               init-renderer! (js-ffi.contract/expect-object |canvas canvas-el)
                 {} $ :background 0x110022
             render-app!
-            add-watch! *store :changes $ fn (store prev) (render-app!)
             calcit.js/set! js/window.onkeydown handle-key-event
             when
               mobile? $ quatrefoil.util.core/require-decoded $ try-decode-map-as js/window.navigator.userAgent 'String
@@ -213,8 +213,6 @@
                     mobile? $ quatrefoil.util.core/require-decoded $ try-decode-map-as js/window.navigator.userAgent 'String
                     clear-control-loop!
                     handle-control-events
-                  remove-watch! *store :changes
-                  add-watch! *store :changes $ fn (store prev) (render-app!)
                   render-app!
                   calcit.js/set! js/window.onkeydown handle-key-event
                   println "|Code updated."
