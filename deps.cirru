@@ -1,9 +1,9 @@
 
 {}
-  :calcit-version |0.63.0
+  :calcit-version |0.64.2
   :version |0.0.4
   :dependencies $ {}
-    |calcit-lang/quaternion |0.2.43
-    |Triadica/touch-control |0.0.61
-    |Quatrefoil-GL/quatrefoil |0.3.20
-    |mvc-works/pointed-prompt |0.0.48
+    |calcit-lang/quaternion |0.2.44
+    |Triadica/touch-control |0.0.62
+    |Quatrefoil-GL/quatrefoil |0.3.21
+    |mvc-works/pointed-prompt |0.0.50
