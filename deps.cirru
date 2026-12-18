@@ -1,6 +1,6 @@
 
 {}
-  :calcit-version |0.66.0
+  :calcit-version |0.67.0
   :version |0.0.4
   :dependencies $ {}
     |calcit-lang/quaternion |0.2.47
