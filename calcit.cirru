@@ -34,7 +34,7 @@
                     segments $ split-segments points 2
                   group ({}) & $ -> segments $ map-indexed
                     fn (idx segment)
-                      hint-fn $ Fn Number
+                      fn-type $ Fn Number
                         List $ Tuple Number Number Number
                         -> quatrefoil.schema/Shape
                       line $ {} (:points segment)
@@ -52,49 +52,49 @@
                       :position $ [] 10 20 160
                       :bound $ [] 10 800000
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ {} (:a a) (:b b) (:c c) (:size v) (:unit unit) (:scale scale)
                   comp-value
                     {} (:radius 1) (:speed 0.0001) (:color 0xffaa99) (:show-text? true) (:opacity 0.8) (:label |unit) (:fract-length 5) (:value unit)
                       :position $ [] 10 15 160
                       :bound $ [] 0.00001 1
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ {} (:a a) (:b b) (:c c) (:size size) (:unit v) (:scale scale)
                   comp-value
                     {} (:radius 1) (:speed 0.1) (:color 0xec8afa) (:show-text? true) (:opacity 0.8) (:label |scale) (:fract-length 5) (:value scale)
                       :position $ [] 10 10 160
                       :bound $ [] 0.1 10
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ {} (:a a) (:b b) (:c c) (:size size) (:unit unit) (:scale v)
                   comp-value
                     {} (:radius 1) (:speed 0.5) (:color 0xaaaaff) (:show-text? true) (:opacity 0.8) (:label |a) (:fract-length 5) (:value a)
                       :position $ [] 20 5 160
                       :bound $ [] -100 100
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ {} (:a v) (:b b) (:c c) (:size size) (:unit unit) (:scale scale)
                   comp-value
                     {} (:radius 1) (:speed 0.5) (:color 0xaaaaff) (:show-text? true) (:opacity 0.8) (:label |b) (:fract-length 5) (:value b)
                       :position $ [] 20 0 160
                       :bound $ [] -100 100
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ {} (:a a) (:b v) (:c c) (:size size) (:unit unit) (:scale scale)
                   comp-value
                     {} (:radius 1) (:speed 0.5) (:color 0xaaaaff) (:show-text? true) (:opacity 0.8) (:label |c) (:fract-length 5) (:value c)
                       :position $ [] 20 -5 160
                       :bound $ [] -100 100
                     fn (v d!)
-                      hint-fn $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                      fn-type $ Fn Number quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                       d! cursor $ {} (:a a) (:b b) (:c v) (:size size) (:unit unit) (:scale scale)
                   sphere $ {} (:radius 1) (:emissive 0xffffff) (:color 0xff0000) (:emissiveIntensity 1)
                     :position $ [] 50 4 160
                     :material $ {} (:kind :mesh-basic) (:color 0xff0000) (:opacity 1) (:transparent true)
                     :event $ {} $ :click
                       quatrefoil.schema/EventHandler :click $ fn (_event d!)
-                        hint-fn $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
+                        fn-type $ Fn js-ffi.browser/EventHost quatrefoil.schema/DispatchFn (-> Unit) (:features :io :js-ffi :state)
                         d! cursor app.math/initial-config
                 ambient-light $ {} $ :color 0x444422
                 point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
@@ -250,7 +250,7 @@
                     y 3
                     z 4
                     n steps
-                  hint-fn $ Fn
+                  fn-type $ Fn
                     List $ List $ Tuple Number Number Number
                     List $ Tuple Number Number Number
                     , Number Number Number Number $ ->
@@ -316,7 +316,7 @@
                 unit $ floor $ / size n
               -> (range n)
                 map $ fn (idx)
-                  hint-fn $ Fn Number $ -> (List T)
+                  fn-type $ Fn Number $ -> (List T)
                   if
                     = (inc idx) n
                     slice points (* idx unit) (Some size)
