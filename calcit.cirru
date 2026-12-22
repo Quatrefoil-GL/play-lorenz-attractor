@@ -3,21 +3,18 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |touch-control/ |pointed-prompt/ |quatrefoil/ |quaternion/
-      :type-slots $ {}
   :files $ {}
     'app.como.lorenz-attractor $ %{} 'FileEntry
       :defs $ {}
-        'color-scheme $ %{} 'CodeEntry (:doc |)
+        'color-scheme $ %{} 'CodeEntry
           :code $ quote $ def color-scheme
             []
               quatrefoil.core/js-number $ hslx 240 100 60
               quatrefoil.core/js-number $ hslx 30 100 50
-          :examples $ []
           :schema $ quote $ List Number
-        'comp-lorenz-attractor $ %{} 'CodeEntry (:doc |)
+        'comp-lorenz-attractor $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-lorenz-attractor (state)
             let
                 cursor app.updater/lorenz-cursor
@@ -99,18 +96,16 @@
                 ambient-light $ {} $ :color 0x444422
                 point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
                   :position $ [] 0 60 0
-          :examples $ []
           :schema $ quote $ Fn app.updater/LorenzState (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.como.lorenz-attractor
-          :require
-            quatrefoil.alias :refer $ group sphere line ambient-light point-light
-            quatrefoil.core :refer $ defcomp hslx
-            quatrefoil.comp.control :refer $ comp-value
-            app.math :refer $ gen-lorenz-seq split-segments
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.como.lorenz-attractor $ :require
+          quatrefoil.alias :refer $ group sphere line ambient-light point-light
+          quatrefoil.core :refer $ defcomp hslx
+          quatrefoil.comp.control :refer $ comp-value
+          app.math :refer $ gen-lorenz-seq split-segments
     'app.comp.container $ %{} 'FileEntry
       :defs $ {} $ 'comp-container
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (store)
             let
                 scaled 0.002
@@ -125,33 +120,28 @@
                     :position $ [] 20 40 50
                   ; point-light $ {} (:color 0xffffff) (:intensity 2) (:distance 200)
                     :position $ [] 0 60 0
-          :examples $ []
           :schema $ quote $ Fn app.updater/LorenzState (-> quatrefoil.schema/Component) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require
-            quatrefoil.alias :refer $ group box sphere point-light ambient-light scene text
-            quatrefoil.core :refer $ defcomp
-            app.como.lorenz-attractor :refer $ comp-lorenz-attractor
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require
+          quatrefoil.alias :refer $ group box sphere point-light ambient-light scene text
+          quatrefoil.core :refer $ defcomp
+          app.como.lorenz-attractor :refer $ comp-lorenz-attractor
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*store $ %{} 'CodeEntry (:doc |)
+        '*store $ %{} 'CodeEntry
           :code $ quote $ defref *store app.updater/default-state
-          :examples $ []
           :schema $ quote $ Ref app.updater/LorenzState
-        'DispatchKey $ %{} 'CodeEntry (:doc |)
+        'DispatchKey $ %{} 'CodeEntry
           :code $ quote $ defunion DispatchKey Tag (List Tag)
-          :examples $ []
           :schema $ quote UnionDef
-        'MobileDetectorHost $ %{} 'CodeEntry (:doc |)
+        'MobileDetectorHost $ %{} 'CodeEntry
           :code $ quote $ deftrait MobileDetectorHost
             .mobile $ Fn app.main/MobileDetectorHost
               -> $ JsNullish JsObject
               :features :js-ffi
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
           :schema $ quote Trait
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op op-data)
             match (decode-map-as op DispatchKey)
               (List cursor) (dispatch-state! cursor op-data)
@@ -161,9 +151,8 @@
                       args $ decode-map-as op-data $ Tuple (List Tag) app.updater/LorenzPayload
                     let[] (cursor raw) args $ dispatch-state! cursor raw
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Op Payload (-> Unit) (:generics Op Payload) (:features :io :js-ffi :state)
-        'dispatch-state! $ %{} 'CodeEntry (:doc |)
+        'dispatch-state! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch-state! (cursor raw)
             reset! *store $ if (= cursor app.updater/lorenz-cursor)
               if
@@ -172,9 +161,8 @@
               , @*store
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (List Tag) Raw (-> Unit) (:generics Raw) (:features :io :js-ffi :state) (:open :decode)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             (js-cast inject_tree_methods (Fn (-> Unit)))
             set-perspective-camera! $ {} (:fov 45) (:near 0.1) (:far 1000)
@@ -193,16 +181,14 @@
             init-controls!
             println "|App started!"
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mobile? $ %{} 'CodeEntry (:doc |)
+        'mobile? $ %{} 'CodeEntry
           :code $ quote $ defn mobile? (user-agent)
             let
                 detector $ js-cast (calcit.js/new mobile-detect user-agent) 'app.main/MobileDetectorHost
               js-present? $ .!mobile detector
-          :examples $ []
           :schema $ quote $ Fn String (-> Bool) (:features :js-ffi)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             let
                 show! $ js-cast hud! $ Fn String (JsNullish String) (-> Unit)
@@ -217,28 +203,25 @@
                   calcit.js/set! js/window.onkeydown handle-key-event
                   println "|Code updated."
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! () (; println "|Render app:")
             render-canvas! (comp-container @*store) dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-renderer! init-controls! handle-key-event handle-control-events
-            app.comp.container :refer $ comp-container
-            |three :as THREE
-            touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
-            |mobile-detect :default mobile-detect
-            |bottom-tip :default hud!
-            |./calcit.build-errors :default build-errors
-            quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
-            |@quatrefoil/utils :refer $ inject_tree_methods
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          quatrefoil.core :refer $ render-canvas! *global-tree clear-cache! init-renderer! init-controls! handle-key-event handle-control-events
+          app.comp.container :refer $ comp-container
+          |three :as THREE
+          touch-control.core :refer $ render-control! start-control-loop! clear-control-loop!
+          |mobile-detect :default mobile-detect
+          |bottom-tip :default hud!
+          |./calcit.build-errors :default build-errors
+          quatrefoil.dsl.object3d-dom :refer $ set-perspective-camera!
+          |@quatrefoil/utils :refer $ inject_tree_methods
     'app.math $ %{} 'FileEntry
       :defs $ {}
-        'gen-lorenz-seq $ %{} 'CodeEntry (:doc |)
+        'gen-lorenz-seq $ %{} 'CodeEntry
           :code $ quote $ defn gen-lorenz-seq (steps dt a b c scale)
             let
                 batches $ loop
@@ -278,7 +261,6 @@
                           dec n
                         recur acc-batches next-batch (&+ x dx) (&+ y dy) (&+ z dz) (dec n)
               &list:concat & batches
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number Number
             -> $ List $ Tuple Number Number Number
           :tests $ [] $ %{} 'TestEntry (:name |preserve-euler-segments-and-default-count)
@@ -300,16 +282,15 @@
               assert= 3000 $
                 get initial-config :size
                 , .unwrap
-        'initial-config $ %{} 'CodeEntry (:doc |)
+        'initial-config $ %{} 'CodeEntry
           :code $ quote $ def initial-config
             {} (:a 10) (:b 28)
               :c $ / 8 3
               :size 3000
               :unit 0.006
               :scale 1
-          :examples $ []
           :schema $ quote $ Map Tag Number
-        'split-segments $ %{} 'CodeEntry (:doc |)
+        'split-segments $ %{} 'CodeEntry
           :code $ quote $ defn split-segments (points n)
             let
                 size $ .len points
@@ -322,33 +303,28 @@
                     slice points (* idx unit) (Some size)
                     slice points (* idx unit)
                       Some $ * (inc idx) unit
-          :examples $ []
           :schema $ quote $ Fn (List T) Number
             -> $ List $ List T
             :generics T
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.math
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.math
     'app.updater $ %{} 'FileEntry
       :defs $ {}
         'LorenzPayload $ %{} 'CodeEntry
           :doc "|Current scene parameters or the legacy numeric Map."
           :code $ quote $ defunion LorenzPayload LorenzState (Map Tag Number)
-          :examples $ []
           :schema $ quote UnionDef
-        'LorenzState $ %{} 'CodeEntry (:doc |)
+        'LorenzState $ %{} 'CodeEntry
           :code $ quote $ defstruct LorenzState (:a Number) (:b Number) (:c Number) (:size Number) (:unit Number) (:scale Number)
-          :examples $ []
           :schema $ quote StructDef
-        'default-state $ %{} 'CodeEntry (:doc |)
+        'default-state $ %{} 'CodeEntry
           :code $ quote $ def default-state
             &struct:assoc (&struct:assoc reset-state :size 600000) :scale 4
-          :examples $ []
           :schema $ quote LorenzState
-        'lorenz-cursor $ %{} 'CodeEntry (:doc |)
+        'lorenz-cursor $ %{} 'CodeEntry
           :code $ quote $ def lorenz-cursor ([] :lorenz)
-          :examples $ []
           :schema $ quote $ List Tag
-        'read-state $ %{} 'CodeEntry (:doc |)
+        'read-state $ %{} 'CodeEntry
           :code $ quote $ defn read-state (raw)
             match raw
               (Map fields)
@@ -364,11 +340,9 @@
                           .unwrap $ get fields :unit
                           , :scale $ .unwrap $ get fields :scale
               (LorenzState checked) checked
-          :examples $ []
           :schema $ quote $ Fn LorenzPayload (-> LorenzState)
-        'reset-state $ %{} 'CodeEntry (:doc |)
+        'reset-state $ %{} 'CodeEntry
           :code $ quote $ def reset-state (read-state app.math/initial-config)
-          :examples $ []
           :schema $ quote LorenzState
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater
