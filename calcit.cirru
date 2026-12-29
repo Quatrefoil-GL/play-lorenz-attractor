@@ -3,8 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :modules $ [] |touch-control/ |pointed-prompt/ |quatrefoil/ |quaternion/
+    {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :browser)
+      :modules $ []
   :files $ {}
     'app.como.lorenz-attractor $ %{} 'FileEntry
       :defs $ {}
@@ -194,7 +194,10 @@
                 show! $ js-cast hud! $ Fn String (JsNullish String) (-> Unit)
               if (js-present? build-errors)
                 show! |error $ str build-errors
-                do (show! |ok~ nil) (clear-cache!)
+                do
+                    js-cast hud! $ Fn String $ -> Unit
+                    , |ok~
+                  clear-cache!
                   when
                     mobile? $ quatrefoil.util.core/require-decoded $ try-decode-map-as js/window.navigator.userAgent 'String
                     clear-control-loop!
@@ -329,16 +332,16 @@
             match raw
               (Map fields)
                 LorenzState :a
-                  .unwrap $ get fields :a
+                  .unwrap-or (get fields :a) 10
                   , :b
-                    .unwrap $ get fields :b
+                    .unwrap-or (get fields :b) 28
                     , :c
-                      .unwrap $ get fields :c
+                      .unwrap-or (get fields :c) 2.67
                       , :size
-                        .unwrap $ get fields :size
+                        .unwrap-or (get fields :size) 2000
                         , :unit
-                          .unwrap $ get fields :unit
-                          , :scale $ .unwrap $ get fields :scale
+                          .unwrap-or (get fields :unit) 0.01
+                          , :scale $ .unwrap-or (get fields :scale) 1
               (LorenzState checked) checked
           :schema $ quote $ Fn LorenzPayload (-> LorenzState)
         'reset-state $ %{} 'CodeEntry
